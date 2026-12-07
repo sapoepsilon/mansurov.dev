@@ -1,65 +1,12 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+SvelteKit portfolio site (Svelte 4, Tailwind + shadcn-svelte, Cloudflare Workers). Commands are in `package.json`.
 
-## Development Commands
+## Workflow
+1. Implement what the user asked. Prefer Tailwind classes over custom CSS.
+2. Verify it in the running dev server with Playwright MCP.
+3. Ask the user to confirm it looks right; commit only after they say yes.
+4. Add or update Playwright e2e tests in `tests/` so it can't silently break, then run `npm run test:e2e` again.
+5. When green, tell the user it's done or move to the next step of the plan document if there is one.
 
-```bash
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Type checking and Svelte validation
-npm run check
-
-# Watch mode for type checking
-npm run check:watch
-```
-
-## Architecture Overview
-
-This is a SvelteKit personal portfolio website built with:
-- **SvelteKit** with TypeScript support
-- **TailwindCSS** + shadcn-svelte for UI
-- **Superforms + Zod** for form handling and validation 
-
-## Development Workflow
-Always try to use tailwind when possible. Number one, we implement feature, whatever the user requests. Number two, we verify that if that feature was implemented correctly by using Playwright MCP, we go to navigate to the local host, and then we check if that thing they wanted is correct. If you think it's correct, then ask a user if it was implemented correctly or not. If the user gives you a green light, you then snapshot it using Git and you use commitLint and don't mention claude code. You do not mention Anthropic in your commit messages. Number four, you write test cases, end-to-end test cases and playwrights to make sure that it does not break in the future. And then once you're done implementing any future, you run E2E test cases again, to make sure that everything is correct. If everything is correct, you either tell the user that it's done or you go to the next step in the plan document if it's provided. 
-### Key Architectural Patterns
-
-**Component Organization:**
-- `/src/lib/components/ui/` - shadcn-svelte base components
-- `/src/lib/components/routes/` - Page-specific components
-- Route components follow SvelteKit file-based routing
-
-**Data Management:**
-- Server state via SvelteKit load functions and form actions
-- Client state with Svelte stores and reactive statements
-- Form validation using Superforms with Zod schemas
-
-
-### File Structure Conventions
-
-- Schemas co-located with routes when needed
-- Server-side logic in `+page.server.ts` files
-- Form components separated from page components
-- Alias `@/*` maps to `src/lib/*`
-
-### Form Handling Pattern
-
-All forms use Superforms with Zod validation:
-1. Define schema in `schema.ts`
-2. Import and use in `+page.server.ts` for server actions
-3. Form component imports schema for client-side validation
-4. Use `enhance` for progressive enhancement
-
-### API Integration Patterns
-
-- Internal APIs use SvelteKit `+server.ts` endpoints
-- External services: Google Calendar
-- Error handling with graceful fallbacks and user feedback
+Commit messages: conventional commits, no mention of Claude Code or Anthropic. Enforced by `scripts/check-commit-msg.sh` (git hook via `npm install`, and CI on PRs).
