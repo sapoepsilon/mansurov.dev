@@ -10,7 +10,7 @@ if ! printf '%s\n' "$subject" | grep -Eq "^(($types)(\([a-z0-9._/-]+\))?!?: .+|R
   echo "  got: $subject" >&2
   exit 1
 fi
-if grep -v '^#' "$msg_file" | grep -Eiq 'anthropic|claude[ -]?code|claude\.(ai|com)|co-authored-by:.*claude|generated with .*claude'; then
-  echo "commit-msg: do not mention Claude Code or Anthropic in commit messages" >&2
+if grep -v '^#' "$msg_file" | grep -Eiq 'co-authored-by:.*(claude|@anthropic\.com)|generated with \[?claude code|claude\.ai/code|^[[:space:]]*claude-session:|(^|[^[:alnum:]_])anthropic([^[:alnum:]_]|$)'; then
+  echo "commit-msg: do not add AI attribution (Co-Authored-By Claude, Generated with Claude Code, claude.ai/code, Claude-Session, Anthropic) to commit messages" >&2
   exit 1
 fi
